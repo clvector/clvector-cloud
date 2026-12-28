@@ -2,7 +2,18 @@
 
 # clvector cloud
 
-O clvector cloud é um banco de memória para IA, instalado em uma máquina só. Você instala uma vez e cria quantos hubs (bancos independentes, cada um com suas chaves) quiser.
+O clvector cloud é um banco de memória para IA, instalado em **uma máquina só**.
+Funciona como um Postgres: você instala uma vez e cria quantos **hubs** (bancos independentes, cada um com suas chaves) quiser dentro dessa instalação.
+
+Pode ser instalado em:
+- localhost (desenvolvimento);
+- uma hospedagem que permita rodar um servidor próprio (a hospedagem compartilhada comum não permite);
+- um VPS;
+- um servidor dedicado.
+
+Não há limite de hubs: o que limita é o espaço para dados, definido pela licença, e a memória e o disco da máquina.
+
+O contexto pode chegar antes da resposta: o programa ligado à IA manda a mensagem ao clvector e recebe os títulos relacionados.
 
 ## Para que serve
 
