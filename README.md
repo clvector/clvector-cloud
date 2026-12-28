@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/clvector/marca/main/clvector-logo.svg" alt="clvector" width="420"></p>
+
 # clvector cloud
 
 O conhecimento da empresa num banco só, na máquina dela, que várias IAs consultam e também alimentam.
