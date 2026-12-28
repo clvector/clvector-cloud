@@ -2,14 +2,31 @@
 
 # clvector cloud
 
-O conhecimento da empresa num banco só, na máquina dela, que várias IAs consultam e também alimentam.
+O clvector cloud é um banco de memória para IA, instalado em uma máquina só. Você instala uma vez e cria quantos hubs (bancos independentes, cada um com suas chaves) quiser.
 
-- Várias IAs, uma base: cada uma usa a própria chave, com o papel que precisa (só perguntar, ler ou gravar).
-- Hubs separados, cada um com as próprias chaves.
-- Ligação por API HTTP ou por MCP sobre HTTP.
-- Privado por registro: a chave `ask` não vê o que foi marcado como privado.
+## Para que serve
 
-Software comercial de licença fechada (ver `LICENSE`). A instalação só conclui com uma licença válida.
+O conhecimento da empresa num banco só, na máquina dela, que várias IAs consultam e também alimentam, em tarefas automáticas e na ajuda aos colaboradores.
+
+- **Várias IAs, uma base.** Cada IA usa a própria chave, com o papel que precisa: só perguntar, ler ou gravar.
+- **As IAs gravam o que aprendem**, e as outras passam a encontrar. Versões antigas ficam guardadas; o que está fixado só muda com aprovação do dono.
+- **Hubs separados e isolados.** Cada hub tem as próprias chaves, e a chave de um não abre o outro.
+- **Contexto antes da resposta:** o programa que se liga à IA pode entregar os títulos relacionados antes de ela responder.
+- **Privado por registro:** a chave `ask` não vê o que foi marcado como privado.
+
+Como usar com segurança: fixe as regras importantes (preço, políticas, prazos) e deixe um hub separado para o que as IAs aprendem, com revisão de uma pessoa antes de passar ao hub oficial (a passagem é manual). Registro novo, que não altera nada fixado, entra sem revisão.
+
+Limites de hoje:
+
+- A ligação é pela API HTTP ou por MCP sobre HTTP, com uma chave do hub (manual, tema `mcp`).
+- Aplicativos na nuvem do fornecedor (claude.ai, ChatGPT) ainda não conectam: falta o login OAuth.
+- O isolamento entre hubs é de acesso, não de máquina: eles dividem processador, memória e espaço, e quem controla o servidor consegue ler os dados. Para separação total, use uma instalação para cada.
+- Uma máquina só, sem cópia de leitura nem alta disponibilidade.
+- Testados em máquinas limpas: Linux x86-64, Windows x86-64 e macOS Apple Silicon. Linux ARM64 e macOS Intel ainda não foram executados.
+- Os programas não são assinados: o Windows e o macOS podem avisar na primeira execução.
+- Segurança pós-quântica: troca de chaves híbrida e licença com assinatura dupla; o certificado TLS comum não é pós-quântico (manual, tema `seguranca`).
+
+Software comercial de licença fechada (ver `LICENSE`). A instalação só funciona depois de ativada, e é a licença que diz quanto espaço há para dados.
 
 ## Instalação
 
@@ -24,10 +41,3 @@ Baixe o pacote do seu sistema em **Releases**, confira o `SHA256SUMS` e descompa
 Na primeira execução o instalador mostra a chave da instalação e pede a licença ou o código de ativação.
 
 No Linux, coloque o certificado em `/etc/clvector/tls/` (`cert.pem` e `key.pem`) e reinicie o serviço. No macOS e no Windows o servidor atende só na própria máquina.
-
-## Limites
-
-- Uma máquina só, sem cópia de leitura nem alta disponibilidade.
-- Aplicativos na nuvem que exigem login OAuth ainda não conectam.
-- Testados em máquinas limpas: Linux x86-64, Windows x86-64 e macOS Apple Silicon. Linux ARM64 e macOS Intel ainda não foram executados.
-- Os programas não são assinados: o Windows e o macOS podem avisar na primeira execução.
