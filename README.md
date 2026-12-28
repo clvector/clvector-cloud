@@ -30,7 +30,8 @@ Como usar com segurança: fixe as regras importantes (preço, políticas, prazos
 Limites de hoje:
 
 - A ligação é pela API HTTP ou por MCP sobre HTTP, com uma chave do hub (manual, tema `mcp`).
-- Aplicativos na nuvem do fornecedor (claude.ai, ChatGPT) ainda não conectam: falta o login OAuth.
+- Na rede local ou numa rede privada (como o Tailscale), as IAs das outras máquinas ligam por MCP. No Windows e no macOS o servidor atende só na própria máquina e precisa de um encaminhamento (por exemplo, `tailscale serve`).
+- Aplicativos na nuvem do fornecedor (como o claude.ai) precisam alcançar o servidor por um endereço HTTPS público, com a chave no cabeçalho `Authorization`. Este caminho ainda não foi testado.
 - O isolamento entre hubs é de acesso, não de máquina: eles dividem processador, memória e espaço, e quem controla o servidor consegue ler os dados. Para separação total, use uma instalação para cada.
 - Uma máquina só, sem cópia de leitura nem alta disponibilidade.
 - Testados em máquinas limpas: Linux x86-64, Windows x86-64 e macOS Apple Silicon. Linux ARM64 e macOS Intel ainda não foram executados.
